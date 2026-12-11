@@ -1,0 +1,18 @@
+# Runtime artifacts & generated reports
+*.log
+*.tmp
+logs/
+reports/
+
+# Local host overrides
+config/triage.conf
+.env
+.env.*
+
+# Keys & credentials
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db

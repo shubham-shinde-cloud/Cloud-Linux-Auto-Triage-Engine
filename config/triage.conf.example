@@ -1,0 +1,27 @@
+# ==============================================================================
+# Configuration for Cloud-Linux-Auto-Triage-Engine
+# Copy to config/triage.conf before running in production.
+# ==============================================================================
+
+# Thresholds
+DISK_WARN_PCT=80
+DISK_CRIT_PCT=90
+MEM_WARN_PCT=80
+MEM_CRIT_PCT=92
+LOAD_WARN_MULTIPLIER=2
+
+# Network & DNS triage targets
+GATEWAY_FALLBACK="8.8.8.8"
+DNS_TEST_DOMAIN="google.com"
+CRITICAL_SERVICES="sshd NetworkManager firewalld chronyd"
+CRITICAL_PORTS="127.0.0.1:22"
+
+# AWS Metadata check (enabled=true only when running on AWS EC2)
+CHECK_AWS_EC2_IMDS=false
+
+# Safe remediation mode (always keep DRY_RUN=true unless explicitly approved)
+DRY_RUN=true
+
+# Output paths
+REPORT_DIR="./reports"
+LOG_FILE="./logs/auto-triage.log"
