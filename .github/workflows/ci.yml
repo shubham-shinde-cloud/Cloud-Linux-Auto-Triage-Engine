@@ -1,0 +1,41 @@
+name: CI - ShellCheck & Triage Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  shellcheck:
+    name: ShellCheck Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './scripts'
+
+  triage-tests:
+    name: Run Auto-Triage & Correlation Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax, correlation tests, and JSON validation
+        run: |
+          chmod +x scripts/*.sh tests/*.sh
+          bash tests/test-triage.sh
+
+  secret-scan:
+    name: Secret & Key Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for hardcoded credentials
+        run: |
+          if grep -rnE "(AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)" --exclude-dir=.git .; then
+            echo "ERROR: Potential credential or private key detected!"
+            exit 1
+          fi
+          echo "Secret scan clean."
